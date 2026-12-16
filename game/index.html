@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcard Pairs — The Lantern Atlas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <h1>Postcard Pairs</h1>
+        <p id="level-name">The Lantern Atlas</p>
+      </div>
+    </div>
+    <div class="stat" id="stat-left" title="Differences still hiding">
+      <span class="stat-num" id="left-num">7</span>
+      <span class="stat-label">still<br>hiding</span>
+    </div>
+    <div class="stat" id="stat-score">
+      <span class="stat-num" id="score-num">0</span>
+      <span class="stat-label">score</span>
+    </div>
+    <div class="stat" id="stat-combo">
+      <span class="stat-num" id="combo-num">×1</span>
+      <span class="stat-label">combo</span>
+    </div>
+    <div id="timer-wrap">
+      <div id="timer-text">2:30</div>
+      <div id="timer-track"><div id="timer-bar"></div></div>
+    </div>
+    <div class="hud-buttons">
+      <button id="btn-hint" type="button" title="Hint (H) — costs 150 points">💡 Hint <span id="hint-count">3</span></button>
+      <button id="btn-restart" type="button" title="Restart level (R)">↻</button>
+      <button id="btn-mute" type="button" title="Sound on/off (M)">♪</button>
+      <button id="btn-menu" type="button" title="Level menu (Esc)">☰ Levels</button>
+    </div>
+  </header>
+
+  <section id="stage">
+    <figure class="panel" id="panel-a">
+      <canvas id="canvas-a" width="640" height="480"></canvas>
+      <figcaption>ORIGINAL POSTCARD</figcaption>
+    </figure>
+    <div id="vs" aria-hidden="true">≠</div>
+    <figure class="panel" id="panel-b">
+      <canvas id="canvas-b" width="640" height="480"></canvas>
+      <figcaption>THE TWIN — SOMETHING CHANGED</figcaption>
+    </figure>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <footer id="foot">
+    <span>Click <b>either</b> postcard where they differ.</span>
+    <span class="keys"><kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>M</kbd> mute · <kbd>Esc</kbd> menu · <kbd>1</kbd>–<kbd>6</kbd> pick a level</span>
+    <span id="best-label"></span>
+  </footer>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card"></div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
